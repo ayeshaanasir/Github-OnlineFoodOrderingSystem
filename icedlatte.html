@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iced Latte</title>
+    <link rel="icon" href="titlelogo.png" type="image/x-icon" />
+    <link rel="stylesheet" href="products.style.css" />
+    <title>Iced Latte</title>
+</head>
+<body>
+   <!-- Sticky Nav Top -->
+   <div class="sticky">
+    <nav class="helpline">
+      <div class="timing">
+        <p>Helpline timings 9:00 am to 11:00 pm</p>
+      </div>
+    </nav>
+
+    <!-- Main Nav -->
+    <nav class="main-nav">
+      <img src="titlelogo.png" alt="logo" />
+      <div class="logo">
+        <h1>Brownie Rush</h1>
+        <p>From Oven to Heart, with Love</p>
+      </div>
+    </nav>
+
+    <div class="breadcrumb">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <div class="separator">&gt;</div>
+            <li>Iced Latte</li>
+        </ul>
+    </div>
+    <div class="card-container">
+        <div class="card">
+            <img src="icedlatte.jpg" alt="Iced Latte">
+            <div class="card-content"> 
+                <h3>Iced Latte</h3>
+                <p>Cool, creamy, and irresistibly refreshing! Our Iced Latte is the perfect blend of rich espresso and velvety milk poured over ice, giving you the ultimate chill-out companion. Whether you’re powering through a busy day or just need a sip of happiness,
+                     this energizing treat will keep you cool, calm, and caffeinated <br> "Chill it, sip it, love it!" </p>
+                     <div class="button-container">
+                        <button class="price">Rs. 750</button>
+                        <button class="btn">Add to cart</button>
+                      </div>
+                <div class="quantity-container">
+                    <button onclick="decreaseQuantity()">-</button>
+                    <input type="number" id="quantity" value="1" min="1">
+                    <button onclick="increaseQuantity()">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function increaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            quantityInput.value = parseInt(quantityInput.value) + 1;
+        }
+
+        function decreaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            if (parseInt(quantityInput.value) > 1) {
+                quantityInput.value = parseInt(quantityInput.value) - 1;
+            }
+        }
+    </script>
+</body>
+</html>

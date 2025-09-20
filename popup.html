@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pop-Up Form</title>
+    <link rel="icon" href="titlelogo.png" type="image/x-icon" />
+    <link rel="stylesheet" href="popup-style.css">
+</head>
+<body>
+    <div class="overlay">
+        <div class="popup">
+            <img src="titlelogo.png" alt="Logo" class="logo"> 
+            <h2>Select your order type</h2>
+            <div class="order-type-buttons">
+                <button class="btn" id="delivery" onclick="selectOrderType('delivery')">DELIVERY</button>
+                <button class="btn" id="pickup" onclick="selectOrderType('pickup')">PICK-UP</button>
+            </div>
+            <h3>Please select your location</h3>
+            <div class="dropdown">
+                <select id="area">
+                    <option value="" disabled selected>Select Area / Sub Region</option>
+                    <option value="area1">Gulshan-e-Iqbal Block 9</option>
+                    <option value="area2">Gulshan-e-Iqbal Block 10</option>
+                    <option value="area3">Gulshan-e-Iqbal Block 12</option>
+                    <option value="area4">Gulshan-e-Iqbal Block 13</option>
+                    <option value="area5">Gulistan-e-Johar Block 8</option>
+                    <option value="area6">Gulistan-e-Johar Block 9</option>
+                    <option value="area7">Gulistan-e-Johar Block 5</option>
+                    <option value="area8">Gulistan-e-Johar Block 2</option>
+                </select>
+            </div>
+            <button class="btn select-btn" id="submit" onclick="submitForm()">Select</button>
+        </div>
+    </div>
+    <script>
+        let selectedOrderType = null;
+
+function selectOrderType(type) {
+    const deliveryButton = document.getElementById("delivery");
+    const pickupButton = document.getElementById("pickup");
+
+    deliveryButton.style.backgroundColor = "#6f5479";
+    pickupButton.style.backgroundColor = "#6f5479";
+
+    selectedOrderType = type;
+    if (type === "delivery") {
+        deliveryButton.style.backgroundColor = "#3c2828";
+    } else if (type === "pickup") {
+        pickupButton.style.backgroundColor = "#3c2828"; 
+    }
+}
+
+function submitForm() {
+    const area = document.getElementById("area").value;
+
+    if (!selectedOrderType) {
+        alert("Please select an order type (Delivery or Pick-Up).");
+        return;
+    }
+
+    if (!area) {
+        alert("Please select an area.");
+        return;
+    }
+    window.location.href = "index.html";
+}
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="titlelogo.png" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="login.style.css">
+    <title>Login Page | Sign Up</title>
+</head>
+
+<body>
+    <div class="container" id="container">
+        <div class="form-container sign-in">
+            <form id="signInForm">
+                <div class="heading-border">
+                    <h1>Sign in as a Customer</h1>
+                </div>
+                <span>Register Yourself as a New Customer</span>
+                <!-- Fixed input types -->
+                <input type="text" placeholder="Full Name" required>
+                <input type="tel" placeholder="Contact No" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="text" placeholder="Area" required>
+                
+                <button type="submit">Sign In</button>
+            </form>
+        </div>
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-right">
+                    <img src="titlelogo.png" alt="Brownie Rush Logo" class="logo">
+                    <h1>Hello, Brownie Lovers!</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        
+        const signInForm = document.getElementById('signInForm');
+        
+        signInForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const fullName = this.querySelector('input[type="text"]').value;
+            const contactNo = this.querySelector('input[type="tel"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            const area = this.querySelector('input[placeholder="Area"]').value;
+            
+            if (!fullName || !contactNo || !email || !area) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            window.location.href = 'checkout.html';
+        });
+    </script>
+</body>
+
+</html>

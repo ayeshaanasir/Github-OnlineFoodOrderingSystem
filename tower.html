@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Brownie Tower</title>
+    <link rel="icon" href="titlelogo.png" type="image/x-icon" />
+    <link rel="stylesheet" href="products.style.css" />
+</head>
+<body>
+   <!-- Sticky Nav Top -->
+   <div class="sticky">
+    <nav class="helpline">
+      <div class="timing">
+        <p>Helpline timings 9:00 am to 11:00 pm</p>
+      </div>
+    </nav>
+
+    <!-- Main Nav -->
+    <nav class="main-nav">
+      <img src="titlelogo.png" alt="logo" />
+      <div class="logo">
+        <h1>Brownie Rush</h1>
+        <p>From Oven to Heart, with Love</p>
+      </div>
+    </nav>
+
+    <div class="breadcrumb">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <div class="separator">&gt;</div>
+            <li> Brownie Tower</li>
+        </ul>
+    </div>
+    <div class="card-container">
+        <div class="card">
+            <img src="tower.jpeg" alt="brownie Tower">
+            <div class="card-content">
+                <h3> Brownie Tower </h3>
+                <p>Stacked high with rich, fudgy brownies and layers of decadent chocolate, our Brownie Tower is a true dessert lover's dream. Each bite delivers the perfect balance of chewy and gooey, with a sprinkle of delight in every layer. Ideal for sharing (or indulging on your own), this towering treat is a sweet and irresistible masterpiece that promises to satisfy your chocolate cravings in the most delicious way.
+                    <br> <br> "A tower of temptation, one sweet bite at a time!"</p>
+                <div class="button-container">
+                    <button class="price">Rs. 2500.00</button>
+                    <button class="btn">Add to Cart</button>
+                </div>
+                <div class="quantity-container">
+                    <button onclick="decreaseQuantity()">-</button>
+                    <input type="number" id="quantity" value="1" min="1">
+                    <button onclick="increaseQuantity()">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Cart Sidebar HTML -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+          <button class="clear-cart" onclick="hideCart()">Close cart</button>
+          <h2>Your Cart</h2>
+          <button class="clear-cart" onclick="clearCart()">Clear cart</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-summary">
+          <div class="summary-item">
+            <span>Subtotal</span>
+            <span id="subtotal">Rs. 0.00</span>
+          </div>
+          <div class="summary-item">
+            <span>Delivery Charges</span>
+            <span>Rs. 200.00</span>
+          </div>
+          <div class="summary-item">
+            <span>Tax (15%)</span>
+            <span id="tax">Rs. 0.00</span>
+          </div>
+          <div class="summary-item total">
+            <span>Grand total (Incl. Tax)</span>
+            <span id="grandTotal">Rs. 0.00</span>
+          </div>
+          <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+      </div>
+    <script>
+        function increaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            quantityInput.value = parseInt(quantityInput.value) + 1;
+        }
+
+        function decreaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            if (parseInt(quantityInput.value) > 1) {
+                quantityInput.value = parseInt(quantityInput.value) - 1;
+            }
+        }
+        function increaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            quantityInput.value = parseInt(quantityInput.value) + 1;
+        }
+
+        function decreaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            if (parseInt(quantityInput.value) > 1) {
+                quantityInput.value = parseInt(quantityInput.value) - 1;
+            }
+        }
+        let cart = [];
+
+function addToCart(product) {
+  const existingItem = cart.find(item => item.title === product.title);
+
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({
+      ...product,
+      quantity: 1
+    });
+  }
+  
+  updateCartDisplay();
+  showCart();
+}
+
+function updateQuantity(productId, change) {
+  const item = cart.find(item => item.id === productId);
+  if (item) {
+    item.quantity += change;
+    if (item.quantity <= 0) {
+      cart = cart.filter(item => item.id !== productId);
+    }
+    updateCartDisplay();
+  }
+}
+
+function deleteItem(productId) {
+  cart = cart.filter(item => item.id !== productId);
+  updateCartDisplay();
+}
+
+function updateCartDisplay() {
+  const cartItems = document.getElementById('cartItems');
+  cartItems.innerHTML = '';
+  
+  cart.forEach(item => {
+    const itemElement = document.createElement('div');
+    itemElement.className = 'cart-item';
+    itemElement.innerHTML = `
+      <img src="${item.image}" alt="${item.title}" class="cart-item-image">
+      <div class="cart-item-details">
+        <div class="cart-item-title">${item.title}</div>
+        <div class="quantity-controls">
+          <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+          <input type="text" class="quantity-input" value="${item.quantity}" readonly>
+          <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+          <span class="item-price">Rs. ${(item.price * item.quantity).toFixed(2)}</span>
+        </div>
+      </div>
+      <button class="delete-item" onclick="deleteItem(${item.id})">🗑️</button>
+    `;
+    cartItems.appendChild(itemElement);
+  });
+  
+  updateTotals();
+}
+
+function updateTotals() {
+  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const tax = subtotal * 0.15;
+  const deliveryCharges =  subtotal>0 ? 200:0;
+  const grandTotal = subtotal + tax + deliveryCharges;
+  
+  document.getElementById('subtotal').textContent = `Rs. ${subtotal.toFixed(2)}`;
+  document.getElementById('tax').textContent = `Rs. ${tax.toFixed(2)}`;
+  document.getElementById('grandTotal').textContent = `Rs. ${grandTotal.toFixed(2)}`;
+}
+
+function clearCart() {
+  cart = [];
+  updateCartDisplay();
+}
+
+function showCart() {
+  document.getElementById('cartSidebar').classList.add('active');
+}
+
+function hideCart() {
+  document.getElementById('cartSidebar').classList.remove('active');
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert('Your cart is empty!');
+    return;
+  }
+  alert('Proceeding to checkout...');
+}
+
+document.querySelectorAll('.btn').forEach(button => {
+  button.addEventListener('click', (e) => {
+    const card = e.target.closest('.card');
+    const product = {
+      id: Math.random(), // Should be unique product ID
+      title: card.querySelector('h3').textContent,
+      description: card.querySelector('p').textContent,
+      price: parseFloat(card.querySelector('.price').textContent.replace('Rs. ', '').replace(',', '')),
+      image: card.querySelector('img').src
+    };
+    addToCart(product);
+  });
+});
+    </script>
+</body>
+</html>
